@@ -1,0 +1,10 @@
+import hashlib
+import re
+
+def normalize_text(text: str) -> str:
+    text = re.sub(r'\s+', ' ', text)
+    return text.strip().lower()
+
+def compute_content_hash(content: str) -> str:
+    normalized = normalize_text(content)
+    return hashlib.sha256(normalized.encode('utf-8')).hexdigest()
